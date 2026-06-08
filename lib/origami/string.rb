@@ -110,7 +110,10 @@ module Origami
         attr_accessor :encoding
 
         def initialize(str) #:nodoc:
-            super(str.force_encoding('binary'))
+            # Ruby 3.x: string literals are frozen (frozen_string_literal), so
+            # force_encoding would raise FrozenError on a caller's frozen string.
+            # Dup to a mutable copy instead of mutating the input in place.
+            super(str.dup.force_encoding('binary'))
 
             detect_encoding
         end
@@ -413,7 +416,10 @@ module Origami
                 date[:utc_offset] = utc_offset
             end
 
-            Origami::Date.new(date)
+            # Ruby 3.0+ kwargs separation: splat the Hash into keyword args
+            # (Date#initialize requires keyword `year:`); a positional Hash
+            # raises ArgumentError on Ruby 3.x.
+            Origami::Date.new(**date)
         end
 
         #
@@ -433,7 +439,10 @@ module Origami
                 utc_offset: now.utc_offset
             }
 
-            Origami::Date.new(date)
+            # Ruby 3.0+ kwargs separation: splat the Hash into keyword args
+            # (Date#initialize requires keyword `year:`); a positional Hash
+            # raises ArgumentError on Ruby 3.x.
+            Origami::Date.new(**date)
         end
     end
 

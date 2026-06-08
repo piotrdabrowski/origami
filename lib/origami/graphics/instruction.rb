@@ -28,7 +28,10 @@ module Origami
         attr_reader :operator
         attr_accessor :operands
 
-        @insns = Hash.new(operands: [], render: lambda{})
+        # Ruby 3.0+ kwargs separation: wrap the default value in explicit braces
+        # so it is passed as a positional Hash, not as keyword arguments
+        # (Hash.new takes no keywords -> would raise ArgumentError on Ruby 3.x).
+        @insns = Hash.new({ operands: [], render: lambda{} })
 
         def initialize(operator, *operands)
             @operator = operator
