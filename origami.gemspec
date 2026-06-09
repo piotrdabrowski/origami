@@ -20,7 +20,9 @@ Gem::Specification.new do |s|
                     ]
 
     s.require_path  = "lib"
-    s.has_rdoc      = true
+    # s.has_rdoc removed: Gem::Specification#has_rdoc= was deleted in RubyGems 4.0
+    # (server runs 4.0.13). A git-source gemspec is evaluated at install time, so
+    # the removed setter raised "undefined method 'has_rdoc='" and broke bundling.
     s.test_file     = "test/test_pdf.rb"
     s.license       = "LGPL-3.0+"
 
